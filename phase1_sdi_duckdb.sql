@@ -10,11 +10,11 @@
 -- SECTION 0: Raw Data Staging Sources
 -- =====================================================================
 CREATE OR REPLACE VIEW raw_master AS
-  SELECT * FROM read_csv('data/01_master_data.csv', header = true, all_varchar = true);
+  SELECT * FROM read_csv('data/01_master_data.csv', header = true, all_varchar = true, strict_mode = false);
 CREATE OR REPLACE VIEW raw_sales AS
-  SELECT * FROM read_csv('data/05_pharmacy_sales_data.csv', header = true, all_varchar = true);
+  SELECT * FROM read_csv('data/05_pharmacy_sales_data.csv', header = true, all_varchar = true, strict_mode = false);
 CREATE OR REPLACE VIEW raw_demand AS
-  SELECT * FROM read_csv('data/06_hospital_demand_data.csv', header = true, all_varchar = true);
+  SELECT * FROM read_csv('data/06_hospital_demand_data.csv', header = true, all_varchar = true, strict_mode = false);
 
 CREATE OR REPLACE TABLE etl_params AS SELECT current_date AS load_date;
 
@@ -162,6 +162,17 @@ CREATE TABLE IF NOT EXISTS query_performance_log (
   rows_returned    INTEGER,
   status           VARCHAR,
   executed_at      TIMESTAMP DEFAULT current_timestamp
+);
+
+CREATE TABLE IF NOT EXISTS de_batch_ingestion_log (
+  log_id                 BIGINT PRIMARY KEY DEFAULT nextval('seq_sales'),
+  batch_id               VARCHAR NOT NULL,
+  file_source            VARCHAR NOT NULL,
+  rows_processed         INTEGER NOT NULL,
+  load_duration_seconds  DOUBLE NOT NULL,
+  success_rate_pct       DOUBLE NOT NULL,
+  status                 VARCHAR NOT NULL,
+  ingested_at            TIMESTAMP DEFAULT current_timestamp
 );
 
 -- Complete mapping for all 13 distinct dosage forms in 01_master_data.csv

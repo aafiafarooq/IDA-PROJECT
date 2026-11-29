@@ -1,0 +1,4 @@
+MedicineID,MedName,TherapeuticClass,ColdChainFlag,pharmacy_sold_packs,hospital_consumed_packs,total_cold_chain_demand_packs,pharmacy_net_sales_usd,hospital_unfulfilled_packs,rank_fast_mover,rank_slow_mover
+MED009,Semaglutide,GLP-1 receptor agonist,true,4909,70178,75087,585405.16,5624,1,1
+MED008,Insulin Aspart,Rapid-acting insulin,true,4826,119781,124607,231603.55,9480,1,1
+MED007,Insulin Glargine,Long-acting insulin,true,5678,113521,119199,279886.65,8866,1,1

@@ -1,0 +1,5 @@
+log_id,batch_id,file_source,rows_processed,load_duration_seconds,success_rate_pct,status,ingested_at
+515004,REFRESH_2_DEMAND,06_hospital_demand_batch2.csv,1512,0.033,100.0,SUCCESS,2026-11-29 17:27:44.53023
+515003,REFRESH_2_SALES,05_pharmacy_sales_batch2.csv,15000,0.306,100.0,SUCCESS,2026-11-29 17:27:44.402268
+500002,REFRESH_1_DEMAND,06_hospital_demand_batch1.csv,1512,0.03,100.0,SUCCESS,2026-11-29 17:27:30.536424
+500001,REFRESH_1_SALES,05_pharmacy_sales_batch1.csv,15000,0.22,100.0,SUCCESS,2026-11-29 17:27:30.425513

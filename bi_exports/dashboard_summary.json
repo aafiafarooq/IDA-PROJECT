@@ -1,0 +1,27 @@
+{
+  "export_timestamp": "2026-11-29T12:28:00.073090+00:00",
+  "fact_sales_total_rows": 530000,
+  "fact_demand_total_rows": 30240,
+  "sales_date_range": [
+    20230130,
+    20260430
+  ],
+  "demand_month_range": [
+    20230101,
+    20260401
+  ],
+  "views": {
+    "vw_bi_channel_performance": {
+      "file": "bi_channel_performance.csv",
+      "rows": 5175
+    },
+    "vw_bi_hospital_forecast_accuracy": {
+      "file": "bi_hospital_forecast_accuracy.csv",
+      "rows": 30240
+    },
+    "vw_bi_fast_slow_moving_cold_chain": {
+      "file": "bi_fast_slow_moving_cold_chain.csv",
+      "rows": 3
+    }
+  }
+}
